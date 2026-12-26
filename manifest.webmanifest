@@ -1,0 +1,36 @@
+{
+ "name": "Seasons of Speed IV: On the Run",
+ "short_name": "SOS On the Run",
+ "description": "Melo Games: 3D-Verfolgungsjagd in sieben Levels. Mit Motorrad, Jetski und Fahrrad auf der Flucht.",
+ "lang": "de",
+ "id": "./",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "fullscreen",
+ "orientation": "landscape",
+ "background_color": "#060a20",
+ "theme_color": "#060a20",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

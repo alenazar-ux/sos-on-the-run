@@ -1,0 +1,9 @@
+const CACHE='sos-4-688a472d';
+const FILES=["./", "./apple-touch-icon.png", "./cover.jpg", "./crash0.mp3", "./crash1.mp3", "./crash2.mp3", "./funk0.mp3", "./funk1.mp3", "./funk2.mp3", "./funk3.mp3", "./funk4.mp3", "./funk5.mp3", "./funk6.mp3", "./hafen.js", "./himmel.js", "./hupe.mp3", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./index.html", "./jagd.mp3", "./land.mp3", "./manifest.webmanifest", "./modelle.js", "./modelle2.js", "./modelle3.js", "./modelle4.js", "./nacht.mp3", "./szene.js", "./three.module.min.js", "./tief.mp3", "./ton.js", "./wolken.webp", "./wuff.mp3"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('sos-4-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+/* Seite und Dateien immer aus derselben Version; eine neue Version lädt im Hintergrund und gilt ab dem nächsten Start */
+self.addEventListener('fetch',e=>{const q=e.request;if(q.method!=='GET'||!q.url.startsWith(self.registration.scope))return;
+ e.respondWith(caches.open(CACHE).then(c=>c.match(q.mode==='navigate'?'./index.html':q,{ignoreSearch:true})).then(r=>r&&q.headers.has('range')?teil(q,r):r||fetch(q)))});
+/* Handys fordern Töne manchmal stückweise an */
+async function teil(q,r){const b=await r.arrayBuffer(),m=/bytes=(\d+)-(\d*)/.exec(q.headers.get('range'));if(!m)return new Response(b,{headers:r.headers});const a=+m[1],z=m[2]?Math.min(+m[2],b.byteLength-1):b.byteLength-1;return new Response(b.slice(a,z+1),{status:206,headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream','Content-Range':`bytes ${a}-${z}/${b.byteLength}`,'Content-Length':z-a+1}})}
